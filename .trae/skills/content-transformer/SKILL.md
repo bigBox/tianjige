@@ -1,6 +1,6 @@
 ---
-name: "content-transformer"
-description: "将物理问题解答转换为小红书、知乎和抖音三个平台的发布内容。当用户需要将物理解答包装成不同平台的内容体验时调用。"
+name: content-transformer
+description: 将物理问题解答转换为小红书、知乎和抖音三个平台的发布内容。当用户需要将物理解答包装成不同平台的内容体验时调用。
 ---
 
 # 内容转换技能
