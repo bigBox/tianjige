@@ -1,0 +1,234 @@
+{
+  "name": "基金数据采集与评估邮件推送",
+  "nodes": [
+    {
+      "parameters": {
+        "interval": 1,
+        "intervalUnit": "days",
+        "startTime": "17:00:00",
+        "timezone": "Asia/Shanghai"
+      },
+      "id": "scheduleTrigger",
+      "name": "定时触发（每天下午5点）",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        -400,
+        -100
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeader",
+        "url": "https://api.example.com/funds",
+        "method": "GET",
+        "options": {
+          "responseFormat": "json",
+          "jsonParameters": true
+        }
+      },
+      "id": "fetchFundData",
+      "name": "采集基金数据",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -150,
+        -100
+      ],
+      "typeVersion": 4,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "fundApiCredential",
+          "name": "基金API凭证"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "// 基金数据处理函数\nlet fundData = $json.data;\n// 检查数据结构，确保是数组\nif (!Array.isArray(fundData)) {\n  if (fundData && fundData.items && Array.isArray(fundData.items)) {\n    fundData = fundData.items;\n  } else if (fundData && fundData.funds && Array.isArray(fundData.funds)) {\n    fundData = fundData.funds;\n  } else if (fundData && fundData.list && Array.isArray(fundData.list)) {\n    fundData = fundData.list;\n  } else {\n    return { error: '基金数据格式不正确，无法解析' };\n  }\n}\n// 筛选出表现较好的基金（示例：最近一个月涨幅前5）\nconst topFunds = fundData.sort((a, b) => b.monthlyChange - a.monthlyChange).slice(0, 5);\n// 提取需要的数据\nconst processedFunds = topFunds.map(fund => ({code: fund.code, name: fund.name, netValue: fund.netValue, dailyChange: fund.dailyChange, monthlyChange: fund.monthlyChange, annualizedReturn: fund.annualizedReturn, riskLevel: fund.riskLevel}));\nreturn { fundList: processedFunds };"
+      },
+      "id": "processFundData",
+      "name": "处理基金数据",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        100,
+        -100
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "model": "deepseek-chat",
+        "options": {
+          "systemMessage": "你是一位专业的基金分析师，请根据提供的基金数据，对每只基金的走势进行简要评估，并给出购买建议。评估内容要简洁明了，包括：1. 基金表现总结 2. 短期走势预测 3. 购买建议。使用Markdown格式输出，保持专业客观。",
+          "temperature": 0.3
+        }
+      },
+      "id": "aiFundAnalysis",
+      "name": "AI基金走势评估",
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "position": [
+        350,
+        -100
+      ],
+      "typeVersion": 1,
+      "credentials": {
+        "deepSeekApi": {
+          "id": "vQpMHb12FKMtYkkD",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "your-email@example.com",
+        "toEmail": "recipient@example.com",
+        "subject": "每日基金评估报告 - {{$now.format('YYYY-MM-DD')}}",
+        "text": "",
+        "html": "<h1>每日基金评估报告</h1>\n<h2>{{$now.format('YYYY-MM-DD')}}</h2>\n\n{{#if $json.fundList}}\n<h3>精选基金列表</h3>\n<table border=1 cellspacing=0 cellpadding=5>\n  <tr>\n    <th>基金代码</th>\n    <th>基金名称</th>\n    <th>单位净值</th>\n    <th>日涨跌幅</th>\n    <th>月涨跌幅</th>\n    <th>年化收益率</th>\n    <th>风险等级</th>\n  </tr>\n  {{#each $json.fundList}}\n  <tr>\n    <td>{{code}}</td>\n    <td>{{name}}</td>\n    <td>{{netValue}}</td>\n    <td>{{dailyChange}}%</td>\n    <td>{{monthlyChange}}%</td>\n    <td>{{annualizedReturn}}%</td>\n    <td>{{riskLevel}}</td>\n  </tr>\n  {{/each}}\n</table>\n\n<h3>AI走势评估</h3>\n<div style=\"white-space: pre-wrap;\">{{$node.aiFundAnalysis.json.output}}</div>\n{{else}}\n<p>基金数据处理失败，无法生成评估报告。</p>\n{{/if}}\n\n<p>此邮件由n8n自动化工作流生成，仅供参考，不构成投资建议。</p>"
+      },
+      "id": "sendEmail",
+      "name": "发送评估邮件",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        600,
+        -100
+      ],
+      "typeVersion": 2,
+      "credentials": {
+        "smtp": {
+          "id": "emailCredential",
+          "name": "邮箱凭证"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "rules": [
+            {
+              "value1": "={{$node.fetchFundData.context.httpCode}}",
+              "operation": "notEqual",
+              "value2": 200
+            }
+          ]
+        }
+      },
+      "id": "checkApiError",
+      "name": "检查API错误",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -150,
+        50
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "fromEmail": "your-email@example.com",
+        "toEmail": "recipient@example.com",
+        "subject": "基金数据采集失败 - {{$now.format('YYYY-MM-DD')}}",
+        "text": "基金数据采集失败，HTTP状态码：{{$node.fetchFundData.context.httpCode}}\n\n错误信息：{{$node.fetchFundData.context.httpStatusMessage}}\n\n请检查API配置或网络连接。",
+        "html": "<h1>基金数据采集失败</h1>\n<p>日期：{{$now.format('YYYY-MM-DD')}}</p>\n<p>HTTP状态码：{{$node.fetchFundData.context.httpCode}}</p>\n<p>错误信息：{{$node.fetchFundData.context.httpStatusMessage}}</p>\n<p>请检查API配置或网络连接。</p>"
+      },
+      "id": "sendErrorEmail",
+      "name": "发送错误通知邮件",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        100,
+        50
+      ],
+      "typeVersion": 2,
+      "credentials": {
+        "smtp": {
+          "id": "emailCredential",
+          "name": "邮箱凭证"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "scheduleTrigger": {
+      "main": [
+        [
+          {
+            "node": "fetchFundData",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "fetchFundData": {
+      "main": [
+        [
+          {
+            "node": "checkApiError",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checkApiError": {
+      "main": [
+        [
+          {
+            "node": "processFundData",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "type": "boolean",
+            "value": false
+          }
+        ],
+        [
+          {
+            "node": "sendErrorEmail",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "type": "boolean",
+            "value": true
+          }
+        ]
+      ]
+    },
+    "processFundData": {
+      "main": [
+        [
+          {
+            "node": "aiFundAnalysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aiFundAnalysis": {
+      "main": [
+        [
+          {
+            "node": "sendEmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "fundDataEmailReportV1",
+  "id": "fundDataEmailReport",
+  "tags": ["基金", "数据采集", "AI评估", "邮件推送"]
+}

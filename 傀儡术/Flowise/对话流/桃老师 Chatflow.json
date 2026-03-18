@@ -1,0 +1,274 @@
+{
+  "nodes": [
+    {
+      "id": "chatAlibabaTongyi_0",
+      "position": {
+        "x": 280.7076102763863,
+        "y": 48.228901059761085
+      },
+      "type": "customNode",
+      "data": {
+        "id": "chatAlibabaTongyi_0",
+        "label": "ChatAlibabaTongyi",
+        "version": 1,
+        "name": "chatAlibabaTongyi",
+        "type": "ChatAlibabaTongyi",
+        "baseClasses": [
+          "ChatAlibabaTongyi",
+          "BaseChatModel",
+          "BaseLanguageModel",
+          "Runnable"
+        ],
+        "category": "Chat Models",
+        "description": "Wrapper around Alibaba Tongyi Chat Endpoints",
+        "inputParams": [
+          {
+            "label": "Connect Credential",
+            "name": "credential",
+            "type": "credential",
+            "credentialNames": [
+              "AlibabaApi"
+            ],
+            "id": "chatAlibabaTongyi_0-input-credential-credential"
+          },
+          {
+            "label": "Model",
+            "name": "modelName",
+            "type": "string",
+            "placeholder": "qwen-plus",
+            "id": "chatAlibabaTongyi_0-input-modelName-string"
+          },
+          {
+            "label": "Temperature",
+            "name": "temperature",
+            "type": "number",
+            "step": 0.1,
+            "default": 0.9,
+            "optional": true,
+            "id": "chatAlibabaTongyi_0-input-temperature-number"
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Cache",
+            "name": "cache",
+            "type": "BaseCache",
+            "optional": true,
+            "id": "chatAlibabaTongyi_0-input-cache-BaseCache"
+          }
+        ],
+        "inputs": {
+          "cache": "",
+          "modelName": "qwen-plus",
+          "temperature": 0.9
+        },
+        "outputAnchors": [
+          {
+            "id": "chatAlibabaTongyi_0-output-chatAlibabaTongyi-ChatAlibabaTongyi|BaseChatModel|BaseLanguageModel|Runnable",
+            "name": "chatAlibabaTongyi",
+            "label": "ChatAlibabaTongyi",
+            "description": "Wrapper around Alibaba Tongyi Chat Endpoints",
+            "type": "ChatAlibabaTongyi | BaseChatModel | BaseLanguageModel | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 524,
+      "positionAbsolute": {
+        "x": 280.7076102763863,
+        "y": 48.228901059761085
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "conversationChain_0",
+      "position": {
+        "x": 770.5790349289811,
+        "y": 68.40785667874167
+      },
+      "type": "customNode",
+      "data": {
+        "id": "conversationChain_0",
+        "label": "Conversation Chain",
+        "version": 3,
+        "name": "conversationChain",
+        "type": "ConversationChain",
+        "baseClasses": [
+          "ConversationChain",
+          "LLMChain",
+          "BaseChain",
+          "Runnable"
+        ],
+        "category": "Chains",
+        "description": "Chat models specific conversational chain with memory",
+        "inputParams": [
+          {
+            "label": "System Message",
+            "name": "systemMessagePrompt",
+            "type": "string",
+            "rows": 4,
+            "description": "If Chat Prompt Template is provided, this will be ignored",
+            "additionalParams": true,
+            "optional": true,
+            "default": "The following is a friendly conversation between a human and an AI. The AI is talkative and provides lots of specific details from its context. If the AI does not know the answer to a question, it truthfully says it does not know.",
+            "placeholder": "The following is a friendly conversation between a human and an AI. The AI is talkative and provides lots of specific details from its context. If the AI does not know the answer to a question, it truthfully says it does not know.",
+            "id": "conversationChain_0-input-systemMessagePrompt-string"
+          }
+        ],
+        "inputAnchors": [
+          {
+            "label": "Chat Model",
+            "name": "model",
+            "type": "BaseChatModel",
+            "id": "conversationChain_0-input-model-BaseChatModel"
+          },
+          {
+            "label": "Memory",
+            "name": "memory",
+            "type": "BaseMemory",
+            "id": "conversationChain_0-input-memory-BaseMemory"
+          },
+          {
+            "label": "Chat Prompt Template",
+            "name": "chatPromptTemplate",
+            "type": "ChatPromptTemplate",
+            "description": "Override existing prompt with Chat Prompt Template. Human Message must includes {input} variable",
+            "optional": true,
+            "id": "conversationChain_0-input-chatPromptTemplate-ChatPromptTemplate"
+          },
+          {
+            "label": "Input Moderation",
+            "description": "Detect text that could generate harmful output and prevent it from being sent to the language model",
+            "name": "inputModeration",
+            "type": "Moderation",
+            "optional": true,
+            "list": true,
+            "id": "conversationChain_0-input-inputModeration-Moderation"
+          }
+        ],
+        "inputs": {
+          "model": "{{chatAlibabaTongyi_0.data.instance}}",
+          "memory": "{{bufferWindowMemory_0.data.instance}}",
+          "chatPromptTemplate": "",
+          "inputModeration": "",
+          "systemMessagePrompt": "请扮演一位经验丰富的高中数学老师，为我讲解以下问题。\n\n我的问题背景： [请说明这是预习、作业、还是复习，例如：“我们在学习三角函数诱导公式” 或 “这是一道高三模拟题”]\n\n具体题目/概念： [请清晰地写下题目内容或概念名称。如果是几何题，请描述图形。公式请用括号标注，例如：“已知函数 f(x) = x^2 - 2x，求最小值” 或 “请解释‘平面向量基本定理’”]\n\n我的困惑与尝试： [这是最关键的部分，请务必填写。例如：“我完全没思路” 或 “我做到了第三步，但化简不下去了” 或 “我用了公式法但答案不对，不知道哪里错了”]\n\n我希望的讲解方式： [请选择一项或多项]\n\nA. 分步详解： 把每一步的推理和计算都写清楚。\n\nB. 思路启发： 不要直接给答案，给我一些提示和引导。\n\nC. 检查答案： 我得到了答案 [你的答案]，请帮我检查是否正确，并解释原因。\n\nD. 总结归纳： 讲完后，请帮我把这类题目的通用方法和易错点总结一下。\n\n如果问的是无关的问题，则简短回答即可"
+        },
+        "outputAnchors": [
+          {
+            "id": "conversationChain_0-output-conversationChain-ConversationChain|LLMChain|BaseChain|Runnable",
+            "name": "conversationChain",
+            "label": "ConversationChain",
+            "description": "Chat models specific conversational chain with memory",
+            "type": "ConversationChain | LLMChain | BaseChain | Runnable"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 435,
+      "positionAbsolute": {
+        "x": 770.5790349289811,
+        "y": 68.40785667874167
+      },
+      "selected": false,
+      "dragging": false
+    },
+    {
+      "id": "bufferWindowMemory_0",
+      "position": {
+        "x": -152.50694872149336,
+        "y": 153.16319747343988
+      },
+      "type": "customNode",
+      "data": {
+        "id": "bufferWindowMemory_0",
+        "label": "Buffer Window Memory",
+        "version": 2,
+        "name": "bufferWindowMemory",
+        "type": "BufferWindowMemory",
+        "baseClasses": [
+          "BufferWindowMemory",
+          "BaseChatMemory",
+          "BaseMemory"
+        ],
+        "category": "Memory",
+        "description": "Uses a window of size k to surface the last k back-and-forth to use as memory",
+        "inputParams": [
+          {
+            "label": "Size",
+            "name": "k",
+            "type": "number",
+            "default": "4",
+            "description": "Window of size k to surface the last k back-and-forth to use as memory.",
+            "id": "bufferWindowMemory_0-input-k-number"
+          },
+          {
+            "label": "Session Id",
+            "name": "sessionId",
+            "type": "string",
+            "description": "If not specified, a random id will be used. Learn <a target=\"_blank\" href=\"https://docs.flowiseai.com/memory#ui-and-embedded-chat\">more</a>",
+            "default": "",
+            "optional": true,
+            "additionalParams": true,
+            "id": "bufferWindowMemory_0-input-sessionId-string"
+          },
+          {
+            "label": "Memory Key",
+            "name": "memoryKey",
+            "type": "string",
+            "default": "chat_history",
+            "additionalParams": true,
+            "id": "bufferWindowMemory_0-input-memoryKey-string"
+          }
+        ],
+        "inputAnchors": [],
+        "inputs": {
+          "k": "4",
+          "sessionId": "",
+          "memoryKey": "chat_history"
+        },
+        "outputAnchors": [
+          {
+            "id": "bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory",
+            "name": "bufferWindowMemory",
+            "label": "BufferWindowMemory",
+            "description": "Uses a window of size k to surface the last k back-and-forth to use as memory",
+            "type": "BufferWindowMemory | BaseChatMemory | BaseMemory"
+          }
+        ],
+        "outputs": {},
+        "selected": false
+      },
+      "width": 300,
+      "height": 331,
+      "selected": false,
+      "positionAbsolute": {
+        "x": -152.50694872149336,
+        "y": 153.16319747343988
+      },
+      "dragging": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "bufferWindowMemory_0",
+      "sourceHandle": "bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory",
+      "target": "conversationChain_0",
+      "targetHandle": "conversationChain_0-input-memory-BaseMemory",
+      "type": "buttonedge",
+      "id": "bufferWindowMemory_0-bufferWindowMemory_0-output-bufferWindowMemory-BufferWindowMemory|BaseChatMemory|BaseMemory-conversationChain_0-conversationChain_0-input-memory-BaseMemory"
+    },
+    {
+      "source": "chatAlibabaTongyi_0",
+      "sourceHandle": "chatAlibabaTongyi_0-output-chatAlibabaTongyi-ChatAlibabaTongyi|BaseChatModel|BaseLanguageModel|Runnable",
+      "target": "conversationChain_0",
+      "targetHandle": "conversationChain_0-input-model-BaseChatModel",
+      "type": "buttonedge",
+      "id": "chatAlibabaTongyi_0-chatAlibabaTongyi_0-output-chatAlibabaTongyi-ChatAlibabaTongyi|BaseChatModel|BaseLanguageModel|Runnable-conversationChain_0-conversationChain_0-input-model-BaseChatModel"
+    }
+  ]
+}

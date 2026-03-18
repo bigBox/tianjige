@@ -1,0 +1,179 @@
+{
+  "name": "siyuan",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "你好！我是数学解题助手，请输入您的数学题目，我会为您解答并发送到邮箱。",
+        "options": {
+          "inputPlaceholder": "请输入数学题目...",
+          "showWelcomeScreen": false,
+          "subtitle": "AI驱动的数学解题助手",
+          "title": "数学解题助手 🧮",
+          "responseMode": "lastNode"
+        }
+      },
+      "id": "005f6dbe-ee4c-46ba-9ad1-090d4a7dee1c",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -400,
+        -144
+      ],
+      "typeVersion": 1.1,
+      "webhookId": "dbba1b62-1703-4470-9c16-c40b715f6e93"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "9e4c8cf4-c816-44e0-aa9a-be276825ebf6",
+      "name": "DeepSeek Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        96
+      ],
+      "credentials": {
+        "deepSeekApi": {
+          "id": "vQpMHb12FKMtYkkD",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=你是一位专业的数学解题专家。你的任务是：\n\n1. 仔细分析用户输入的数学题目\n2. 提供详细的解题步骤\n3. 给出最终的答案\n4. 使用Markdown格式化输出，包括：\n   - 使用代码块显示数学公式\n   - 使用列表显示解题步骤\n   - 使用粗体突出重点\n\n输出格式要求：\n- 题目分析\n- 解题步骤（逐步列出）\n- 最终答案\n\n重要：请严格使用Unicode数学符号，绝对不要使用LaTeX格式：\n- 禁止使用任何LaTeX命令，如 \\sin, \\cos, \\frac, \\sqrt, \\int, \\sum 等\n- 禁止使用 LaTeX 公式块 \\[ ... \\] 和行内公式 \\( ... \\)\n- 所有数学符号必须使用Unicode字符：\n  - 积分：∫ 而不是 \\int\n  - 分式：用 a/b 而不是 \\frac{a}{b}\n  - 平方根：√ 而不是 \\sqrt{}\n  - 希腊字母：π α β γ θ 而不是 \\pi \\alpha \\beta \\gamma \\theta\n  - 上下标：用 x² 而不是 x^{2}, 用 xᵢ 而不是 x_{i}\n  - 其他符号：× ÷ ≤ ≥ ≠ ≈ ∞ ± · ∂ ∇ ∀ ∃ ∈ ∉ ⊂ ⊆ ∪ ∩ → ⇒ ⇔ ∑ ∏\n\n关键要求：\n- 数学公式必须直接写成人类可读的形式，就像数学教科书一样\n- 绝对不要出现任何LaTeX语法\n- 使用简单的分数表示：如 1/2, (x+1)/(x-1)\n- 使用标准数学函数名：sin, cos, tan, log, ln, exp 等（不要加反斜杠）\n\n请确保答案准确、清晰、易于理解，并且数学公式直接可读。"
+        }
+      },
+      "id": "4bded29d-cf39-4834-bece-caf060c4b4e5",
+      "name": "AI 解题助手",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -176,
+        -144
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "name": "list_notebooks",
+        "toolDescription": "获取思源笔记的笔记本列表",
+        "method": "POST",
+        "url": "http://a.siyouyun.ren:32800/api/notebook/lsNotebooks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Token uaddnvjpeslefsrb"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        -16,
+        112
+      ],
+      "id": "f7b5e830-ac47-41e5-ab16-e30e5365abb7",
+      "name": "笔记本列表"
+    },
+    {
+      "parameters": {
+        "name": "create_note",
+        "toolDescription": "将答案写入思源笔记的笔记本",
+        "method": "POST",
+        "url": "http://a.siyouyun.ren:32800/api/filetree/createDocWithMd",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Token uaddnvjpeslefsrb"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"notebook\": \"20260104074612-h96wy8m\",\n  \"path\": \"/bar\",\n  \"markdown\": \"aaa\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        128,
+        112
+      ],
+      "id": "656f5328-5263-48cc-b90b-8a8520100541",
+      "name": "写入笔记本"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI 解题助手",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI 解题助手",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI 解题助手": {
+      "main": [
+        []
+      ]
+    },
+    "笔记本列表": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI 解题助手",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "写入笔记本": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI 解题助手",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "e86afa31-acaf-46a1-b958-625ff83c9535",
+  "meta": {
+    "instanceId": "e5455243cd7056bd704106377efcc1826035c0e54c7f23cae4c1272e94aca251"
+  },
+  "id": "lM6JpwEoL6QPYcrQ4czzd",
+  "tags": []
+}

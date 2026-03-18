@@ -1,0 +1,204 @@
+{
+  "name": "siyuan",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "你好！我是数学解题助手，请输入您的数学题目，我会为您解答并发送到邮箱。",
+        "options": {
+          "inputPlaceholder": "请输入数学题目...",
+          "showWelcomeScreen": false,
+          "subtitle": "AI驱动的数学解题助手",
+          "title": "数学解题助手 🧮",
+          "responseMode": "lastNode"
+        }
+      },
+      "id": "005f6dbe-ee4c-46ba-9ad1-090d4a7dee1c",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -400,
+        -144
+      ],
+      "typeVersion": 1.1,
+      "webhookId": "dbba1b62-1703-4470-9c16-c40b715f6e93"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=你是一位专业的数学解题专家。你的任务是：\n\n1. 仔细分析用户输入的数学题目\n2. 提供详细的解题步骤\n3. 给出最终的答案\n4. 使用Markdown格式化输出，包括：\n   - 使用代码块显示数学公式\n   - 使用列表显示解题步骤\n   - 使用粗体突出重点\n\n输出格式要求：\n- 题目分析\n- 解题步骤（逐步列出）\n- 最终答案\n\n重要：请严格使用Unicode数学符号，绝对不要使用LaTeX格式：\n- 禁止使用任何LaTeX命令，如 \\sin, \\cos, \\frac, \\sqrt, \\int, \\sum 等\n- 禁止使用 LaTeX 公式块 \\[ ... \\] 和行内公式 \\( ... \\)\n- 所有数学符号必须使用Unicode字符：\n  - 积分：∫ 而不是 \\int\n  - 分式：用 a/b 而不是 \\frac{a}{b}\n  - 平方根：√ 而不是 \\sqrt{}\n  - 希腊字母：π α β γ θ 而不是 \\pi \\alpha \\beta \\gamma \\theta\n  - 上下标：用 x² 而不是 x^{2}, 用 xᵢ 而不是 x_{i}\n  - 其他符号：× ÷ ≤ ≥ ≠ ≈ ∞ ± · ∂ ∇ ∀ ∃ ∈ ∉ ⊂ ⊆ ∪ ∩ → ⇒ ⇔ ∑ ∏\n\n关键要求：\n- 数学公式必须直接写成人类可读的形式，就像数学教科书一样\n- 绝对不要出现任何LaTeX语法\n- 使用简单的分数表示：如 1/2, (x+1)/(x-1)\n- 使用标准数学函数名：sin, cos, tan, log, ln, exp 等（不要加反斜杠）\n\n请确保答案准确、清晰、易于理解，并且数学公式直接可读。"
+        }
+      },
+      "id": "c25db30d-2dee-414f-ba63-a9eb76e0b3e4",
+      "name": "AI 解题助手",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        96,
+        -128
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "toolDescription": "获取思源笔记的笔记本列表",
+        "method": "POST",
+        "url": "http://a.siyouyun.ren:32800/api/notebook/lsNotebooks",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Token uaddnvjpeslefsrb"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        256,
+        128
+      ],
+      "id": "6643332d-d522-49e2-84d4-1bfbccb21d8d",
+      "name": "笔记本列表"
+    },
+    {
+      "parameters": {
+        "toolDescription": "将答案写入思源笔记的笔记本",
+        "method": "POST",
+        "url": "http://a.siyouyun.ren:32800/api/filetree/createDocWithMd",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Token uaddnvjpeslefsrb"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"notebook\": \"20260104074612-h96wy8m\",\n  \"path\": \"/{{ $json.chatInput }}\",\n  \"markdown\": {{ JSON.stringify($json.chatInput) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.3,
+      "position": [
+        400,
+        128
+      ],
+      "id": "8c050265-22d5-48f3-a2f8-d6e4e869aa0b",
+      "name": "写入笔记本"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "6c3b51b7-535c-48a7-802f-902eb11e8f47",
+      "name": "DeepSeek Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        96,
+        112
+      ],
+      "credentials": {
+        "deepSeekApi": {
+          "id": "vQpMHb12FKMtYkkD",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://a.siyouyun.ren:32800/api/filetree/createDocWithMd",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Token uaddnvjpeslefsrb"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"notebook\": \"20260104074612-h96wy8m\",\n  \"path\": \"/bar\",\n  \"markdown\": {{ JSON.stringify($json.output) }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        560,
+        -128
+      ],
+      "id": "012a6e7a-a84d-4ec9-95e7-c92cb2777aad",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI 解题助手",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "笔记本列表": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI 解题助手",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "写入笔记本": {
+      "ai_tool": [
+        []
+      ]
+    },
+    "DeepSeek Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI 解题助手",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI 解题助手": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "f63cff21-0c7c-46ee-aa88-d16e8878e035",
+  "meta": {
+    "instanceId": "e5455243cd7056bd704106377efcc1826035c0e54c7f23cae4c1272e94aca251"
+  },
+  "id": "lM6JpwEoL6QPYcrQ4czzd",
+  "tags": []
+}
