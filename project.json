@@ -1,0 +1,65 @@
+{
+  "engine": "cocos-creator",
+  "engineVersion": "3.8.0",
+  "designResolution": {
+    "width": 720,
+    "height": 1280,
+    "policy": 2
+  },
+  "startScene": "db://assets/scenes/MainScene.scene",
+  "scenes": [
+    "db://assets/scenes/MainScene.scene",
+    "db://assets/scenes/GameScene.scene",
+    "db://assets/scenes/GameOverScene.scene"
+  ],
+  "assets": {
+    "textures": [
+      "db://assets/textures/**/*"
+    ],
+    "sounds": [
+      "db://assets/sounds/**/*"
+    ],
+    "scripts": [
+      "db://assets/scripts/**/*"
+    ],
+    "prefabs": [
+      "db://assets/prefabs/**/*"
+    ],
+    "scenes": [
+      "db://assets/scenes/**/*"
+    ],
+    "configs": [
+      "db://assets/configs/**/*"
+    ]
+  },
+  "platform": "web-mobile",
+  "orientation": "portrait",
+  "debug": true,
+  "showFPS": true,
+  "frameRate": 60,
+  "noCache": false,
+  "physics": {
+    "enabled": false
+  },
+  "renderPipeline": "builtin-forward",
+  "collisionMatrix": {
+    "default": {
+      "group0": true
+    }
+  },
+  "groupList": [
+    "default",
+    "ui",
+    "tile"
+  ],
+  "ui": {
+    "adaptWidth": false,
+    "adaptHeight": true,
+    "canvas": {
+      "designResolution": {
+        "width": 720,
+        "height": 1280
+      }
+    }
+  }
+}
