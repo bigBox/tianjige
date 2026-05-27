@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "cocos-mcp": {
+      "url": "http://localhost:4400/mcp"
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@executeautomation/playwright-mcp-server"
+      ]
+    },
+    "mathematica-server": {
+      "command": "node",
+      "args": [
+        "E:/shuzizican/lvzi-ui-lite/mcp-server-mathematica/build/index.js"
+      ]
+    }
+  }
+}
+
