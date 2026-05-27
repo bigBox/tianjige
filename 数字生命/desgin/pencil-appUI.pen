@@ -441,31 +441,261 @@
         {
           "type": "frame",
           "id": "AKkCi",
-          "name": "角色展示区",
+          "name": "画板-角色展示区",
           "width": "fill_container",
           "height": 200,
-          "layout": "vertical",
-          "gap": 12,
-          "justifyContent": "center",
-          "alignItems": "center",
+          "fill": "#0D1B2A",
+          "cornerRadius": 16,
+          "layout": "none",
           "children": [
             {
               "type": "frame",
-              "id": "t2FfQG",
-              "name": "角色形象",
-              "width": 120,
-              "height": 120,
-              "fill": "#E8DDD3",
-              "cornerRadius": 60
+              "id": "yzXSw",
+              "x": 90,
+              "y": 140,
+              "name": "海底光晕",
+              "opacity": 0.5,
+              "width": 200,
+              "height": 60,
+              "fill": "#1B3A5C",
+              "cornerRadius": [
+                60,
+                60,
+                0,
+                0
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "zYhdp",
+              "x": 95,
+              "y": 140,
+              "name": "浮游生物1",
+              "width": 3,
+              "height": 3,
+              "fill": "#88C0D0",
+              "cornerRadius": 1.5
+            },
+            {
+              "type": "frame",
+              "id": "mKPQQ",
+              "x": 50,
+              "y": 150,
+              "name": "浮游生物2",
+              "width": 2,
+              "height": 2,
+              "fill": "#88C0D0",
+              "cornerRadius": 1
+            },
+            {
+              "type": "frame",
+              "id": "WBnBa",
+              "x": 330,
+              "y": 130,
+              "name": "浮游生物3",
+              "width": 4,
+              "height": 4,
+              "fill": "#A3BE8C",
+              "cornerRadius": 2
+            },
+            {
+              "type": "frame",
+              "id": "OyEEo",
+              "x": 70,
+              "y": 80,
+              "name": "浮游生物4",
+              "width": 2,
+              "height": 2,
+              "fill": "#88C0D0",
+              "cornerRadius": 1
+            },
+            {
+              "type": "frame",
+              "id": "JoOFa",
+              "x": 310,
+              "y": 60,
+              "name": "浮游生物5",
+              "width": 3,
+              "height": 3,
+              "fill": "#88C0D0",
+              "cornerRadius": 1.5
+            },
+            {
+              "type": "frame",
+              "id": "tfpn1",
+              "x": 175,
+              "y": 130,
+              "name": "八爪鱼身体",
+              "width": 40,
+              "height": 35,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GULwv",
+                  "x": 0,
+                  "y": 0,
+                  "name": "头部",
+                  "width": 20,
+                  "height": 18,
+                  "fill": "#D4A574",
+                  "cornerRadius": 10
+                },
+                {
+                  "type": "frame",
+                  "id": "WOdt7",
+                  "x": 20,
+                  "y": 0,
+                  "name": "左眼",
+                  "width": 4,
+                  "height": 5,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 2
+                },
+                {
+                  "type": "frame",
+                  "id": "KWQ69",
+                  "x": 24,
+                  "y": 0,
+                  "name": "左瞳孔",
+                  "width": 2,
+                  "height": 3,
+                  "fill": "#1B1B1B",
+                  "cornerRadius": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "A89AG2",
+                  "x": 26,
+                  "y": 0,
+                  "name": "右眼",
+                  "width": 4,
+                  "height": 5,
+                  "fill": "#FFFFFF",
+                  "cornerRadius": 2
+                },
+                {
+                  "type": "frame",
+                  "id": "zs4tU",
+                  "x": 30,
+                  "y": 0,
+                  "name": "右瞳孔",
+                  "width": 2,
+                  "height": 3,
+                  "fill": "#1B1B1B",
+                  "cornerRadius": 1
+                },
+                {
+                  "type": "frame",
+                  "id": "FFHBl",
+                  "x": 32,
+                  "y": 0,
+                  "name": "触手1",
+                  "width": 6,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                },
+                {
+                  "type": "frame",
+                  "id": "tCc02",
+                  "x": 38,
+                  "y": 0,
+                  "name": "触手2",
+                  "width": 5,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                },
+                {
+                  "type": "frame",
+                  "id": "SqsAH",
+                  "x": 43,
+                  "y": 0,
+                  "name": "触手3",
+                  "width": 7,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                },
+                {
+                  "type": "frame",
+                  "id": "iW6tk",
+                  "x": 50,
+                  "y": 0,
+                  "name": "触手4",
+                  "width": 4,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                },
+                {
+                  "type": "frame",
+                  "id": "Ebubl",
+                  "x": 54,
+                  "y": 0,
+                  "name": "触手5",
+                  "width": 6,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                },
+                {
+                  "type": "frame",
+                  "id": "O5FJtl",
+                  "x": 60,
+                  "y": 0,
+                  "name": "触手6",
+                  "width": 7,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                },
+                {
+                  "type": "frame",
+                  "id": "sgTEk",
+                  "x": 67,
+                  "y": 0,
+                  "name": "触手7",
+                  "width": 5,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                },
+                {
+                  "type": "frame",
+                  "id": "xL7KN",
+                  "x": 72,
+                  "y": 0,
+                  "name": "触手8",
+                  "width": 6,
+                  "height": 3,
+                  "fill": "#C49A6C",
+                  "cornerRadius": 1.5
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lDXhJ",
+              "x": 12,
+              "y": 12,
+              "name": "状态指示",
+              "width": 10,
+              "height": 10,
+              "fill": "#4CAF50",
+              "cornerRadius": 5
             },
             {
               "type": "text",
-              "id": "X2BV4",
-              "fill": "#5D5D5D",
-              "content": "我在这里呢 👋",
+              "id": "cxZHm",
+              "x": 28,
+              "y": 10,
+              "fill": "#88C0D0",
+              "content": "在海里玩耍",
               "fontFamily": "Inter",
-              "fontSize": 16,
-              "fontWeight": "500"
+              "fontSize": 11,
+              "fontWeight": "normal"
             }
           ]
         },
@@ -578,6 +808,8 @@
                   "height": 28,
                   "fill": "#D4A574",
                   "cornerRadius": 14,
+                  "justifyContent": "center",
+                  "alignItems": "center",
                   "children": [
                     {
                       "type": "text",

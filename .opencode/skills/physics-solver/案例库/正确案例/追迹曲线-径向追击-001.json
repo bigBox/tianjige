@@ -1,0 +1,32 @@
+{
+  "id": "correct-005",
+  "title": "追迹曲线——狐狸追兔子（径向追击问题）",
+  "type": "正确案例",
+  "category": "力学",
+  "subcategory": "运动学/追迹曲线",
+  "keywords": [
+    "追迹",
+    "追击",
+    "追线",
+    "pursuit",
+    "径向追击",
+    "微分方程",
+    "极坐标",
+    "NDSolve",
+    "运动学"
+  ],
+  "problem": "兔子A以速度u沿水平向右匀速运动，狐狸B以恒定速率v(v>u)始终指向兔子运动。初始时刻狐狸在兔子正下方距离L处。求狐狸追上兔子的时间T。",
+  "solution": "1. 建立笛卡尔坐标微分方程：dx_B/dt=v(ut-x_B)/s, dy_B/dt=-v·y_B/s, s=√[(ut-x_B)²+y_B²]\n2. 极坐标变换：令r为距离、θ为连线与水平夹角，得到r'=u·cosθ-v，rθ'=-u·sinθ\n3. 消去dt得dr/dθ=r(v-u·cosθ)/(u·sinθ)，积分得轨道r(θ)=L·tan^(v/u)(θ/2)·cscθ\n4. 利用dθ/dt=-u·sinθ/r积分：T=(L/u)∫₀^{π/2}tan^(v/u)(θ/2)·csc²θ dθ\n5. 变量代换t=tan(θ/2)，积分得T=vL/(v²-u²)\n6. 用NDSolve+WhenEvent数值验证，多组参数相对误差均<10⁻⁷",
+  "result": "T = vL/(v²-u²)，当v>u时有解",
+  "error_points": [],
+  "correct_solution": "完整推导见：物理修仙录/狐狸追兔子速度分析_正确推导.md",
+  "correct_result": "T = vL/(v²-u²)",
+  "validation_methods": [
+    "NDSolve数值求解（WhenEvent事件检测）",
+    "Mathematica符号积分验证",
+    "边界测试（u=0→T=L/v, v→u⁺→T→∞, v≫u→T≈L/v）",
+    "量纲分析",
+    "多参数数值模拟（3组以上参数）"
+  ],
+  "reference": "物理修仙录/狐狸追兔子速度分析_正确推导.md"
+}

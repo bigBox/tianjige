@@ -1,0 +1,16 @@
+{
+  "id": "correct-001",
+  "title": "斜面单摆周期分析",
+  "type": "正确案例",
+  "category": "力学",
+  "subcategory": "振动学",
+  "keywords": ["斜面", "单摆", "周期", "有效重力加速度"],
+  "problem": "在水平倾角为α的光滑斜面上，固定一个摆长为l的单摆，求摆周期",
+  "solution": "建立物理模型，分析有效重力加速度，应用简谐振动周期公式",
+  "result": "T = 2π√(l/(g sinα))",
+  "error_points": [],
+  "correct_solution": "1. 建立斜面坐标系，分解重力\n2. 确定有效重力加速度g_eff = g sinα\n3. 应用单摆周期公式T = 2π√(l/g_eff)",
+  "correct_result": "T = 2π√(l/(g sinα))",
+  "validation_methods": ["特殊情况验证（α=90°退化为普通单摆）", "量纲分析", "物理直觉验证"],
+  "reference": "物理教材振动学章节"
+}

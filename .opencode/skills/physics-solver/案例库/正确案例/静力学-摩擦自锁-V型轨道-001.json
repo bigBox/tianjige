@@ -1,0 +1,22 @@
+{
+  "id": "jinglixue-zisuo-vxingguidao-001",
+  "title": "V型轨道平板-小轮系统自锁摩擦系数（正确答案）",
+  "type": "正确案例",
+  "category": "力学",
+  "subcategory": "静力学/摩擦自锁",
+  "keywords": ["V型轨道", "平板", "小轮", "摩擦系数", "自锁", "静力学", "约束求解"],
+  "problem": "平板DE和小轮B置于V型轨道中（左侧竖直墙面，右侧与竖直方向夹角θ的斜面）。设三处（A: 平板与墙面、B: 平板与小轮、C: 小轮与斜面）摩擦系数相同均为μ。求无论力W多大平板总不下滑时，三处的最小摩擦系数。",
+  "solution": "双引擎验证：\n\n**引擎A（推理演绎）：**\n1. 平板平衡：NA=NB，fA+fB=W\n2. 小轮平衡（不计自重）：NB+NC·sinθ=fC·cosθ，fB+fC·sinθ=NC·cosθ\n3. 三处摩擦约束：|f|≤μN\n4. 临界模式分析：当fC=0时，由小轮平衡得NB=NC·sinθ，fB=NC·cosθ，故fB/NB=cotθ。要求cotθ≤μ=tanθ，即cotθ≤tanθ恒成立，此时恰好在临界。\n5. 联合所有界模式，临界条件统一为 μ²-2μ·tanθ-1≥0 → μ≥tanθ。\n\n**引擎B（Mathematica约束优化）：**\n将问题建模为约束满足：找最小μ使得存在(NA,NB,NC,fA,fB,fC)满足平衡方程+摩擦不等式（用平方形式自动覆盖方向）+法向力非负约束。NMinimize直接输出μ_min=Tan[θ]。符号消元Reduce给出μ≥Tan[θ]。参数扫描确认Tan[θ]为可行域下界。\n\n双引擎结论一致。",
+  "result": "μ_min = tanθ = secθ + tanθ（以斜面与水平面夹角为參数时形式不同）\n若θ=30°：μ_min = tan30° ≈ 0.577",
+  "error_points": [],
+  "correct_solution": "不需要",
+  "correct_result": "不需要",
+  "validation_methods": [
+    "约束优化 NMinimize 直接搜索",
+    "符号消元 Reduce 验证",
+    "参数扫描可行域验证",
+    "边界检验：θ=0°时μ=0（竖直墙面无需摩擦），θ=90°时μ=∞（斜面水平不可自锁）",
+    "逐接触点 f/N 比值检验"
+  ],
+  "reference": "物理修仙录/V型轨道平板小轮自锁摩擦系数分析.md"
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest"]
+    },
+    "BananaPro-t2i-mcp": {
+      "type": "remote",
+      "url": "https://api.bizyair.cn/w/v1/mcp/232",
+      "headers": {
+        "Authorization": "Bearer sk-matguuakwangvvryclzdqncxkcxdtakvmgidtxbigywfqrmg"
+      },
+      "enabled": false
+    },
+    "mathematica-server": {
+      "type": "local",
+      "command": ["node", "E:/shuzizican/lvzi-ui-lite/mcp-server-mathematica/build/index.js"],
+      "enabled": false
+    }
+  }
+}
