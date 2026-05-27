@@ -1,0 +1,865 @@
+{
+  "version": "2.11",
+  "children": [
+    {
+      "type": "frame",
+      "id": "LOXm5",
+      "x": 0,
+      "y": 0,
+      "name": "业务架构图",
+      "width": 1485,
+      "height": 820,
+      "fill": "#F5F0EB",
+      "cornerRadius": 24,
+      "layout": "none",
+      "children": [
+        {
+          "type": "text",
+          "id": "g8jQG",
+          "x": 480,
+          "y": 20,
+          "fill": "#2D2D2D",
+          "content": "用户 ↔ 客户端 ↔ 服务端 · 业务模型",
+          "fontFamily": "Inter",
+          "fontSize": 18,
+          "fontWeight": "700"
+        },
+        {
+          "type": "frame",
+          "id": "o2a79",
+          "x": 40,
+          "y": 70,
+          "name": "用户侧",
+          "width": 280,
+          "fill": "#FFFFFF",
+          "cornerRadius": 16,
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "JelTo",
+              "width": "fill_container",
+              "height": "fit_content(0)",
+              "gap": 8,
+              "alignItems": "center"
+            },
+            {
+              "type": "frame",
+              "id": "Qde8t",
+              "width": 12,
+              "height": 12,
+              "fill": "#D4A574",
+              "cornerRadius": 6
+            },
+            {
+              "type": "text",
+              "id": "KJ492",
+              "fill": "#2D2D2D",
+              "content": "用户 (User)",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "LMcYu",
+              "name": "userBlock1",
+              "width": "fill_container",
+              "fill": "#FDF8F4",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "BxCzz",
+                  "fill": "#D4A574",
+                  "content": "输入交互",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "Y7PZjh",
+                  "fill": "#2D2D2D",
+                  "content": "🎤 语音输入（说给它听）",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "v9GYhX",
+                  "fill": "#2D2D2D",
+                  "content": "⌨️ 文字输入（打字聊天）",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "ihyOM",
+              "name": "userBlock2",
+              "width": "fill_container",
+              "fill": "#FDF8F4",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gVR2b",
+                  "fill": "#D4A574",
+                  "content": "输出感知",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "Gx6XQ",
+                  "fill": "#2D2D2D",
+                  "content": "👀 看到 Live2D 形象与表情",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "BkpgE",
+                  "fill": "#2D2D2D",
+                  "content": "🔊 听到语音回复",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "iCY31",
+                  "fill": "#2D2D2D",
+                  "content": "💬 阅读文字回复",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Dj1Mt",
+              "name": "userBlock3",
+              "width": "fill_container",
+              "fill": "#FDF8F4",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "gLbv4",
+                  "fill": "#D4A574",
+                  "content": "关系层",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "U9n5O",
+                  "fill": "#2D2D2D",
+                  "content": "❤️ 建立情感纽带",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "ZLgrK",
+                  "fill": "#2D2D2D",
+                  "content": "🧠 被挑战 / 被记住 / 被理解",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "w0jpno",
+                  "fill": "#2D2D2D",
+                  "content": "💎 付费供养（数字粮食）",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "X4FvLw",
+          "x": 469,
+          "y": 70,
+          "name": "客户端",
+          "width": 360,
+          "fill": "#FFFFFF",
+          "cornerRadius": 16,
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "xMWK7",
+              "width": "fill_container",
+              "height": "fit_content(0)",
+              "gap": 8,
+              "alignItems": "center"
+            },
+            {
+              "type": "frame",
+              "id": "WIOLa",
+              "width": 12,
+              "height": 12,
+              "fill": "#4CAF50",
+              "cornerRadius": 6
+            },
+            {
+              "type": "text",
+              "id": "Pukof",
+              "fill": "#2D2D2D",
+              "content": "客户端 (App)",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "hfBSC",
+              "name": "表现层",
+              "width": "fill_container",
+              "fill": "#F0F8F0",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "KTYru",
+                  "fill": "#4CAF50",
+                  "content": "表现层",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "N23iU",
+                  "fill": "#2D2D2D",
+                  "content": "🖼️ Live2D 渲染引擎（角色形象 + 表情动画）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "MmYgD",
+                  "fill": "#2D2D2D",
+                  "content": "🎙️ 语音识别 (ASR) + 语音合成 (TTS)",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "UMOmX",
+                  "fill": "#2D2D2D",
+                  "content": "💬 对话界面（气泡 + 电量条 + 交互入口）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wXiv0",
+              "name": "本地Agent层",
+              "width": "fill_container",
+              "fill": "#F0F8F0",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "jsMpw",
+                  "fill": "#4CAF50",
+                  "content": "本地 Agent 运行时",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "mMyb9",
+                  "fill": "#2D2D2D",
+                  "content": "🧩 工作记忆 Agent（实时对话上下文）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "b0HiE",
+                  "fill": "#2D2D2D",
+                  "content": "💡 表达 Agent（生成回复 + 表情映射）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "f6a9E5",
+                  "fill": "#2D2D2D",
+                  "content": "📊 电量计数器（每日消耗 / 涓流 / 休眠）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "pnx1y",
+                  "fill": "#2D2D2D",
+                  "content": "📝 记忆缓存（短期对话记录）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "h1S8c",
+              "name": "通信层",
+              "width": "fill_container",
+              "fill": "#F0F8F0",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "YcMIF",
+                  "fill": "#4CAF50",
+                  "content": "通信与同步",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "fpf3g",
+                  "fill": "#2D2D2D",
+                  "content": "🔗 WS / HTTP 与服务端通信",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Kr94x",
+                  "fill": "#2D2D2D",
+                  "content": "⏫ 上传交互数据（脱敏）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "KIhKS",
+                  "fill": "#2D2D2D",
+                  "content": "⏬ 下载认知模型更新",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "YmvSQ",
+                  "fill": "#2D2D2D",
+                  "content": "💳 支付通道（订阅验证）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "w71hm",
+          "x": 987,
+          "y": 57,
+          "name": "服务端",
+          "width": 460,
+          "fill": "#FFFFFF",
+          "cornerRadius": 16,
+          "layout": "vertical",
+          "gap": 16,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "G6xpt",
+              "width": "fill_container",
+              "height": "fit_content(0)",
+              "gap": 8,
+              "alignItems": "center"
+            },
+            {
+              "type": "frame",
+              "id": "la8Jr",
+              "width": 12,
+              "height": 12,
+              "fill": "#2196F3",
+              "cornerRadius": 6
+            },
+            {
+              "type": "text",
+              "id": "w72WxR",
+              "fill": "#2D2D2D",
+              "content": "服务端 (Server)",
+              "fontFamily": "Inter",
+              "fontSize": 16,
+              "fontWeight": "700"
+            },
+            {
+              "type": "frame",
+              "id": "q8lOTH",
+              "name": "API层",
+              "width": "fill_container",
+              "fill": "#E8F0FA",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "kWnqO",
+                  "fill": "#2196F3",
+                  "content": "接入层",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "pdc1F",
+                  "fill": "#2D2D2D",
+                  "content": "🌐 API Gateway（认证 / 路由 / 限流）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "fegiK",
+                  "fill": "#2D2D2D",
+                  "content": "🔐 身份验证 & 订阅校验",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "wBtxp",
+                  "fill": "#2D2D2D",
+                  "content": "📊 日志采集 & 监控",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "SHDFh",
+              "name": "认知引擎层",
+              "width": "fill_container",
+              "fill": "#E3F2FD",
+              "cornerRadius": 12,
+              "stroke": {
+                "thickness": 2,
+                "fill": "#2196F3"
+              },
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "bhTXl",
+                  "fill": "#1565C0",
+                  "content": "🧠 认知提炼引擎（核心资产）",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "text",
+                  "id": "Fx9ce",
+                  "fill": "#2D2D2D",
+                  "content": "• 行为模式识别：分析用户的思考习惯与偏好",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "kGfab",
+                  "fill": "#2D2D2D",
+                  "content": "• 思维框架归纳：提炼用户底层逻辑",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "WgmuA",
+                  "fill": "#2D2D2D",
+                  "content": "• 衍生结论推导：推演出用户没想到的深层见解",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "UX1Cc",
+                  "fill": "#2D2D2D",
+                  "content": "• 真经一致性校验：所有产出不违背底座",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r8IAq",
+              "name": "推理层",
+              "width": "fill_container",
+              "fill": "#E8F0FA",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "on3Fb",
+                  "fill": "#2196F3",
+                  "content": "AI 推理层",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "u9F8D",
+                  "fill": "#2D2D2D",
+                  "content": "⚡ LLM 调用（DeepSeek V4 Flash）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "SGnPI",
+                  "fill": "#2D2D2D",
+                  "content": "💭 梦境 Agent（离线记忆重组）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "nseS8",
+                  "fill": "#2D2D2D",
+                  "content": "🔄 反思 Agent（定期价值判断）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "tVAql",
+              "name": "数据层",
+              "width": "fill_container",
+              "fill": "#E8F0FA",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "gap": 8,
+              "padding": 14,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JU3ho",
+                  "fill": "#2196F3",
+                  "content": "数据持久层",
+                  "fontFamily": "Inter",
+                  "fontSize": 13,
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "JLQnL",
+                  "fill": "#2D2D2D",
+                  "content": "🗄️ 长期记忆存储（用户 + 数字生命关系数据）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Z6t9Be",
+                  "fill": "#2D2D2D",
+                  "content": "📦 认知模型仓库（每个数字生命的专属模型）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "Fay11",
+                  "fill": "#2D2D2D",
+                  "content": "💰 订阅 & 计费数据",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "IA8Ko",
+                  "fill": "#2D2D2D",
+                  "content": "📜 硅基真经只读副本（约束检查基准）",
+                  "fontFamily": "Inter",
+                  "fontSize": 12,
+                  "fontWeight": "normal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "gwyC8",
+          "x": 339,
+          "y": 172,
+          "name": "流向-用户到客户端",
+          "layout": "vertical",
+          "gap": 4,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "bS5ON",
+              "fill": "#999999",
+              "content": "→ 语音 / 文字",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "ZCJXo",
+              "fill": "#999999",
+              "content": "← 语音 / 文字 / 形象",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "c4cfG",
+          "x": 860,
+          "y": 160,
+          "name": "流向-客户端到服务端",
+          "layout": "vertical",
+          "gap": 4,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "uL4dU",
+              "fill": "#999999",
+              "content": "→ 交互数据（脱敏）",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "x8FZ6X",
+              "fill": "#999999",
+              "content": "→ 模型推理请求",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "RkqHW",
+              "fill": "#999999",
+              "content": "← 认知模型更新",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "o7bbJ",
+              "fill": "#999999",
+              "content": "← 推理结果 & 回复",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "giPDQ",
+          "x": 40,
+          "y": 730,
+          "name": "图例",
+          "height": 60,
+          "gap": 16,
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "s5rFCc",
+              "width": "fit_content(0)",
+              "height": "fit_content(0)",
+              "gap": 6,
+              "alignItems": "center"
+            },
+            {
+              "type": "frame",
+              "id": "kEweg",
+              "width": 12,
+              "height": 12,
+              "fill": "#D4A574",
+              "cornerRadius": 3
+            },
+            {
+              "type": "text",
+              "id": "Deqgw",
+              "fill": "#999999",
+              "content": "用户交互",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "gcCDO",
+              "width": "fit_content(0)",
+              "height": "fit_content(0)",
+              "gap": 6,
+              "alignItems": "center"
+            },
+            {
+              "type": "frame",
+              "id": "c3nUf",
+              "width": 12,
+              "height": 12,
+              "fill": "#4CAF50",
+              "cornerRadius": 3
+            },
+            {
+              "type": "text",
+              "id": "d8Ei4U",
+              "fill": "#999999",
+              "content": "客户端能力",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "bnpxC",
+              "width": "fit_content(0)",
+              "height": "fit_content(0)",
+              "gap": 6,
+              "alignItems": "center"
+            },
+            {
+              "type": "frame",
+              "id": "ziSea",
+              "width": 12,
+              "height": 12,
+              "fill": "#2196F3",
+              "cornerRadius": 3
+            },
+            {
+              "type": "text",
+              "id": "rjnqn",
+              "fill": "#999999",
+              "content": "服务端（核心资产）",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "BvLph",
+              "width": "fit_content(0)",
+              "height": "fit_content(0)",
+              "gap": 6,
+              "alignItems": "center"
+            },
+            {
+              "type": "frame",
+              "id": "RNKAG",
+              "width": 12,
+              "height": 12,
+              "fill": "#FFFFFF",
+              "cornerRadius": 3,
+              "stroke": {
+                "thickness": 2,
+                "fill": "#2196F3"
+              }
+            },
+            {
+              "type": "text",
+              "id": "iTe6O",
+              "fill": "#999999",
+              "content": "认知提炼引擎",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
