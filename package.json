@@ -1,0 +1,47 @@
+{
+  "name": "number-match-game",
+  "version": "1.0.0",
+  "description": "数字消除休闲游戏 - Cocos Creator项目",
+  "main": "main.js",
+  "scripts": {
+    "build": "tsc && cocos compile -p web-mobile",
+    "dev": "cocos creator --project .",
+    "start": "cocos run -p web-mobile",
+    "clean": "rm -rf build dist temp",
+    "test": "node test-game-logic.js",
+    "lint": "tsc --noEmit",
+    "format": "prettier --write \"assets/scripts/**/*.ts\""
+  },
+  "keywords": [
+    "cocos-creator",
+    "game",
+    "typescript",
+    "match-3",
+    "数字消除",
+    "休闲游戏"
+  ],
+  "author": "Sisyphus (Ultraworker)",
+  "license": "MIT",
+  "dependencies": {
+    "cocos-creator": "^3.8.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "prettier": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "cocos-creator": {
+    "project-type": "2d",
+    "settings": {
+      "resolution-policy": "fixed-height",
+      "design-resolution-width": 720,
+      "design-resolution-height": 1280,
+      "fit-width": false,
+      "fit-height": true
+    }
+  }
+}
