@@ -15,8 +15,30 @@
     },
     "mathematica-server": {
       "type": "local",
-      "command": ["node", "E:/shuzizican/lvzi-ui-lite/mcp-server-mathematica/build/index.js"],
+      "command": [
+        "node",
+        "E:/shuzizican/lvzi-ui-lite/mcp-server-mathematica/build/index.js"
+      ],
       "enabled": false
+    },
+    "sync-assistant": {
+      "type": "local",
+      "command": [
+        "node",
+        "E:\\shuzizican\\tianjige\\wsmcp-server\\packages\\mcp-server\\dist\\index.js"
+      ],
+      "environment": {
+        "WECHATSYNC_TOKEN": "4c19210b-34d0-4f96-a8c2-89b439731343"
+      },
+      "enabled": true
+    },
+    "siyuan-sisyphus": {
+      "type": "local",
+      "command": [
+        "node",
+        "E:\\shuzizican\\tianjige\\mcp-server\\mcp-server.cjs"
+      ],
+      "enabled": true
     }
   }
 }
