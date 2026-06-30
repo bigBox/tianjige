@@ -483,8 +483,7 @@ export async function syncToMultiplePlatforms(
   platformIds: string[],
   article: Article,
   callbacks?: SyncCallbacks,
-  source = 'popup',
-  draftOnly = true
+  source = 'popup' // 来源：popup, weixin, weixin-editor, mcp 等
 ): Promise<SyncResult[]> {
   // 创建新的取消控制器
   syncAbortController = new AbortController()
@@ -566,7 +565,7 @@ export async function syncToMultiplePlatforms(
     const result = await syncToPlatform(
       platformId,
       article,
-      { draftOnly },
+      undefined,
       wrappedImageProgress
     )
 

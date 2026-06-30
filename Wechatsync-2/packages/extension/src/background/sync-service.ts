@@ -62,7 +62,6 @@ interface SyncHistoryItem {
 interface SyncOptions {
   skipHistory?: boolean
   source?: string
-  draftOnly?: boolean
 }
 
 // 进度回调
@@ -234,7 +233,7 @@ export async function performSync(
   options: SyncOptions = {},
   callbacks: SyncProgressCallbacks = {}
 ): Promise<{ results: SyncResult[]; syncId: string }> {
-  const { skipHistory = false, source = 'mcp', draftOnly = true } = options
+  const { skipHistory = false, source = 'mcp' } = options
   const { onResult, onImageProgress, onDetailProgress } = callbacks
 
   const allPlatformMetas = getAllPlatformMetas()
@@ -329,7 +328,7 @@ export async function performSync(
       onDetailProgress: (progress: SyncDetailProgress) => {
         onDetailProgress?.(progress)
       },
-    }, source, draftOnly)
+    }, source)
   }
 
   // 同步到 CMS 账户

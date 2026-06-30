@@ -31,9 +31,9 @@
   },
   "dependencies": {
     "@types/marked": "^6.0.0",
-    "jszip": "^3.10.1",
     "hast-util-to-string": "^3.0.0",
     "js-md5": "^0.8.3",
+    "jszip": "^3.10.1",
     "juice": "^11.1.0",
     "linkedom": "^0.18.12",
     "markdown-draft-js": "^2.4.0",
@@ -58,6 +58,7 @@
     "vitest": "^1.1.0"
   },
   "peerDependencies": {
+    "tsup": "^8.0.1",
     "typescript": "^5.0.0"
   }
 }

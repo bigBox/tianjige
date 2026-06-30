@@ -31,6 +31,23 @@ import { fetchRemoteConfig, fetchConfigIfNeeded } from '../lib/remote-config'
 
 const logger = createLogger('Background')
 
+// ========== Service Worker Keepalive ==========
+// Chrome terminates extension SW after ~30s of inactivity.
+// This alarm fires every 20s to keep the SW alive.
+const KEEPALIVE_ALARM = 'wechatsync-keepalive'
+
+async function setupKeepalive(): Promise<void> {
+  // Clear any existing keepalive alarm first
+  await chrome.alarms.clear(KEEPALIVE_ALARM)
+  // Create a recurring alarm every 20 seconds
+  chrome.alarms.create(KEEPALIVE_ALARM, { periodInMinutes: 1/3 })
+  logger.debug('Keepalive alarm set (every 20s)')
+}
+
+// Merge keepalive into the existing onAlarm handler (no duplicate listener)
+// Do NOT add a separate onMessage listener — it would interfere with the real handler
+// =============================================
+
 // CMS 类型
 type CMSType = 'wordpress' | 'typecho' | 'metaweblog'
 
@@ -1123,6 +1140,9 @@ chrome.runtime.onInstalled.addListener(async details => {
   // 预加载适配器
   await initAdapters()
 
+  // 设置 Service Worker keepalive
+  await setupKeepalive()
+
   // 追踪安装/更新
   trackInstall(details.reason, details.previousVersion).catch(() => {})
 
@@ -1221,6 +1241,9 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   }
   if (alarm.name === 'remote_config_fetch') {
     fetchRemoteConfig().catch(() => {})
+  }
+  if (alarm.name === KEEPALIVE_ALARM) {
+    logger.debug('Keepalive ping')
   }
 })
 

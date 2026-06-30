@@ -102,10 +102,6 @@ function createServer(): Server {
                 type: 'string',
                 description: '封面图 URL 或 base64 data URI（可选）',
               },
-              draftOnly: {
-                type: 'boolean',
-                description: '是否只保存为草稿（默认 true，设为 false 可直接发布）',
-              },
             },
             required: ['platforms', 'title', 'markdown'],
           },
@@ -184,7 +180,6 @@ function createServer(): Server {
               markdown: (args as { markdown?: string }).markdown,
               cover: (args as { cover?: string }).cover,
             },
-            draftOnly: (args as { draftOnly?: boolean }).draftOnly ?? true,
           })
           break
 

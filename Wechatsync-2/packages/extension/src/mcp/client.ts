@@ -330,7 +330,6 @@ class McpClient {
           markdown?: string
           cover?: string
         }
-        const draftOnly = params?.draftOnly !== false // 默认 true
 
         if (!platforms?.length) throw new Error('Missing platforms parameter')
         if (!articleData?.title) throw new Error('Missing article title')
@@ -364,7 +363,7 @@ class McpClient {
         const { results, syncId } = await performSync(
           article,
           platforms,
-          { source: 'mcp', draftOnly }
+          { source: 'mcp' }
         )
 
         return { results, syncId }
