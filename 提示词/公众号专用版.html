@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>提示词 · 公众号专用版</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f7fa;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;color:#2c3e50;line-height:1.8;font-size:15px;">
+
+<!-- 使用说明：复制本文件全部源码 → 公众号后台「源码」模式粘贴 → 切回普通模式 -->
+<!-- 图片占位处需在公众号编辑器中手动上传替换 -->
+<div style="max-width:680px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(60,80,120,0.10);">
+
+    <!-- 顶部图片占位：在公众号编辑器中删掉本占位框，上传 toppic.png -->
+    <div style="border:2px dashed #cbd5e0;background:#f7fafc;padding:48px 20px;text-align:center;color:#718096;font-size:14px;">
+        <div style="font-size:24px;margin-bottom:8px;">🖼️</div>
+        <div style="font-weight:600;color:#4a5568;margin-bottom:4px;">此处插入封面图</div>
+        <div style="font-size:12px;">在公众号编辑器中删掉本框，上传 toppic.png</div>
+    </div>
+
+    <!-- 头部 -->
+    <div style="position:relative;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);padding:40px 24px 32px;color:#fff;text-align:center;overflow:hidden;">
+        <!-- 装饰圆 -->
+        <div style="position:absolute;top:-80px;right:-60px;width:180px;height:180px;background:rgba(255,255,255,0.08);border-radius:50%;"></div>
+        <div style="position:absolute;bottom:-60px;left:-40px;width:140px;height:140px;background:rgba(255,255,255,0.06);border-radius:50%;"></div>
+        <!-- 内容 -->
+        <div style="position:relative;">
+            <span style="display:inline-block;font-size:12px;padding:4px 14px;background:rgba(255,255,255,0.2);border-radius:20px;margin-bottom:14px;">Three.js · Voxel</span>
+            <h1 style="font-size:22px;font-weight:700;margin:0 0 8px 0;letter-spacing:0.5px;">3D 体素中国古典建筑群</h1>
+            <p style="font-size:13px;margin:0;opacity:0.92;">完整提示词 · 长按代码块可复制</p>
+        </div>
+    </div>
+
+    <!-- 内容区 -->
+    <div style="padding:24px 20px 8px;">
+
+        <!-- 引言 -->
+        <div style="color:#5a6c7d;font-size:14.5px;margin-bottom:20px;padding:14px 16px;background:#f8fafc;border-left:3px solid #667eea;border-radius:6px;">
+            这是一份用于生成 3D 体素风格中国古典建筑群场景的完整提示词。长按下方代码块即可复制全部内容，粘贴到 AI 编程工具中使用。
+        </div>
+
+        <!-- 代码块 -->
+        <div style="border-radius:10px;overflow:hidden;border:1px solid #2d3748;box-shadow:0 4px 16px rgba(40,50,80,0.12);">
+            <!-- 代码块头部 -->
+            <div style="display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,#2d3748 0%,#1a202c 100%);color:#cbd5e0;padding:10px 14px;border-bottom:1px solid #4a5568;font-size:13px;">
+                <div style="display:flex;align-items:center;">
+                    <div style="display:flex;gap:6px;margin-right:10px;">
+                        <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#fc8181;"></span>
+                        <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#f6e05e;"></span>
+                        <span style="display:inline-block;width:11px;height:11px;border-radius:50%;background:#68d391;"></span>
+                    </div>
+                    <span style="color:#a0aec0;font-size:12px;">提示词.md</span>
+                </div>
+                <span style="font-size:11px;color:#a0aec0;">📋 长按可复制</span>
+            </div>
+            <!-- 代码内容（静态高亮） -->
+            <div style="background:#1a202c;color:#e2e8f0;padding:18px 16px;font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Courier New',monospace;font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word;"><span style="color:#f6ad55;font-weight:600;">【任务】</span>
+请创建一个可运行的 3D 体素（Voxel）风格中国古典建筑群场景，用 Three.js 实现，
+浏览器打开即可观看，风格类似 Minecraft 体素块拼接。
+<span style="color:#f6ad55;font-weight:600;">【场景要求】</span>
+1. 建筑群至少 5 座建筑，主次关系明确：
+主殿：体量最大，位于中轴线核心位置
+配殿：对称分布于主殿两侧
+山门：位于场地前端入口
+宝塔或钟鼓楼 1-2 座
+2. 空间布局：
+体素尺寸 150×200 格
+建筑间距合理（体素比例下足以容纳道路与庭院）
+有明确的道路动线连接：山门 <span style="color:#f6ad55;">→</span> 庭院 <span style="color:#f6ad55;">→</span> 主殿
+整体呈中轴对称的院落布局
+3. 建筑风格（中式古典）：
+屋顶：飞檐翘角，含歇山顶/庑殿顶/攒尖顶等中式形制
+结构：斗拱、立柱、台阶
+色彩：红墙、琉璃瓦或青瓦、木色构件
+细节：门窗、灯笼、石狮等酌情添加
+4. 环境与光影：
+地面有铺装/草地处理，建筑与地面自然衔接
+有明确光源与阴影，建筑群呈现光影层次与氛围
+可选：晨昏色调
+<span style="color:#f6ad55;font-weight:600;">【技术要求】</span>
+使用 Three.js（React 或纯原生均可），无需后端
+在工作区中创建完整项目（Vite 等构建工具可用），确保可直接构建运行
+画面流畅：体素数量合理，旋转视角时帧率稳定（≥30fps）
+页面打开即进入场景，无需操作即可看到全貌
+<span style="color:#f6ad55;font-weight:600;">【交付要求】</span>
+项目结构完整，说明运行方式（安装与启动命令）
+如已实际运行，请说明运行结果</div>
+        </div>
+
+        <!-- 使用备注 -->
+        <div style="margin:18px 0 8px;background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border-left:3px solid #f59e0b;border-radius:8px;padding:14px 16px;">
+            <div style="display:flex;align-items:center;color:#b45309;font-size:13px;font-weight:600;margin-bottom:8px;">
+                <span style="margin-right:6px;">⚠️</span>
+                <span>使用备注</span>
+            </div>
+            <p style="color:#78350f;font-size:13.5px;margin:0 0 6px 0;line-height:1.75;">模型使用 <strong style="color:#92400e;">pro</strong>，推理开到最高</p>
+            <p style="color:#78350f;font-size:13.5px;margin:0;line-height:1.75;">体素尺寸 150×200 格都是可以调整的，可以自行调整（我第一次生成时偏小，建议适当放大）</p>
+        </div>
+
+    </div>
+
+    <!-- 底部 -->
+    <div style="text-align:center;padding:16px;color:#a0aec0;font-size:12px;border-top:1px solid #edf2f7;margin-top:8px;">
+        <span>💡 长按代码块即可复制全部提示词内容</span>
+    </div>
+
+    <!-- 底部图片占位：在公众号编辑器中删掉本占位框，上传 bottompic.png -->
+    <div style="border:2px dashed #cbd5e0;background:#f7fafc;padding:48px 20px;text-align:center;color:#718096;font-size:14px;">
+        <div style="font-size:24px;margin-bottom:8px;">🖼️</div>
+        <div style="font-weight:600;color:#4a5568;margin-bottom:4px;">此处插入尾部图</div>
+        <div style="font-size:12px;">在公众号编辑器中删掉本框，上传 bottompic.png</div>
+    </div>
+
+</div>
+
+</body>
+</html>

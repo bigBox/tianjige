@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提示词 · 公众号排版</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4ecf7 100%);
+        min-height: 100vh;
+        padding: 24px 16px;
+        color: #2c3e50;
+        line-height: 1.8;
+    }
+
+    .container {
+        max-width: 680px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 12px 48px rgba(60, 80, 120, 0.12);
+        overflow: hidden;
+    }
+
+    /* 头部 */
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 44px 30px 36px;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .header::before {
+        content: '';
+        position: absolute;
+        top: -50%; right: -20%;
+        width: 200px; height: 200px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 50%;
+    }
+    .header::after {
+        content: '';
+        position: absolute;
+        bottom: -30%; left: -10%;
+        width: 160px; height: 160px;
+        background: rgba(255,255,255,0.06);
+        border-radius: 50%;
+    }
+    .header .tag {
+        display: inline-block;
+        font-size: 12px;
+        padding: 4px 12px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 20px;
+        margin-bottom: 14px;
+        backdrop-filter: blur(4px);
+        position: relative;
+    }
+    .header h1 {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        position: relative;
+        letter-spacing: 0.5px;
+    }
+    .header p {
+        font-size: 13px;
+        opacity: 0.92;
+        position: relative;
+    }
+
+    /* 内容区 */
+    .content { padding: 28px 24px 8px; }
+
+    .intro {
+        color: #5a6c7d;
+        font-size: 14.5px;
+        margin-bottom: 22px;
+        padding: 16px 18px;
+        background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+        border-left: 3px solid #667eea;
+        border-radius: 6px;
+    }
+
+    /* 代码块容器 */
+    .code-wrapper {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 6px 20px rgba(40, 50, 80, 0.12);
+        border: 1px solid #2d3748;
+    }
+
+    .code-header {
+        background: linear-gradient(180deg, #2d3748 0%, #1a202c 100%);
+        color: #cbd5e0;
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        border-bottom: 1px solid #4a5568;
+    }
+    .code-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.red { background: #fc8181; }
+    .dot.yellow { background: #f6e05e; }
+    .dot.green { background: #68d391; }
+    .filename { color: #a0aec0; font-size: 12px; }
+
+    .copy-btn {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.15);
+        color: #fff;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-family: inherit;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.18); }
+    .copy-btn:active { transform: scale(0.96); }
+    .copy-btn.copied {
+        background: #38a169;
+        border-color: #38a169;
+    }
+    .copy-btn svg { flex-shrink: 0; }
+
+    .code-content {
+        background: #1a202c;
+        color: #e2e8f0;
+        padding: 18px 16px;
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, 'Courier New', monospace;
+        font-size: 13px;
+        line-height: 1.75;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 520px;
+        overflow-y: auto;
+        tab-size: 2;
+    }
+    .code-content::-webkit-scrollbar { width: 8px; height: 8px; }
+    .code-content::-webkit-scrollbar-track { background: #1a202c; }
+    .code-content::-webkit-scrollbar-thumb { background: #4a5568; border-radius: 4px; }
+    .code-content::-webkit-scrollbar-thumb:hover { background: #718096; }
+
+    /* 语法高亮 */
+    .hl-section { color: #f6ad55; font-weight: 600; }
+    .hl-num { color: #f687b3; }
+    .hl-key { color: #63b3ed; }
+    .hl-arrow { color: #f6ad55; }
+
+    /* 提示气泡 */
+    .toast {
+        position: fixed;
+        top: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(-100px);
+        background: #38a169;
+        color: #fff;
+        padding: 12px 22px;
+        border-radius: 10px;
+        box-shadow: 0 6px 20px rgba(56, 161, 105, 0.4);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1000;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* 备注 */
+    .note {
+        margin: 18px 0 8px;
+        background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        border-left: 3px solid #f59e0b;
+        border-radius: 8px;
+        padding: 14px 16px;
+    }
+    .note-header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #b45309;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    .note-body p {
+        color: #78350f;
+        font-size: 13.5px;
+        margin-bottom: 4px;
+        line-height: 1.75;
+    }
+    .note-body p:last-child { margin-bottom: 0; }
+    .note-body strong { color: #92400e; font-weight: 700; }
+
+    /* 封面/尾部图片 */
+    .cover-img {
+        width: 100%;
+        line-height: 0;
+        display: block;
+    }
+    .cover-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* 底部 */
+    .footer {
+        text-align: center;
+        padding: 18px;
+        color: #a0aec0;
+        font-size: 12px;
+        border-top: 1px solid #edf2f7;
+        margin-top: 8px;
+    }
+    .footer .tip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    @media (max-width: 480px) {
+        body { padding: 0; background: #f5f7fa; }
+        .container { border-radius: 0; min-height: 100vh; }
+        .header { padding: 36px 22px 30px; }
+        .header h1 { font-size: 20px; }
+        .content { padding: 22px 18px 8px; }
+        .code-content { font-size: 12.5px; padding: 16px 14px; }
+        .copy-btn { padding: 6px 10px; font-size: 11px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="cover-img"><img src="toppic.png" alt="封面图"></div>
+    <div class="header">
+        <span class="tag">Three.js · Voxel</span>
+        <h1>3D 体素中国古典建筑群</h1>
+        <p>完整提示词 · 一键复制使用</p>
+    </div>
+
+    <div class="content">
+        <div class="intro">
+            这是一份用于生成 3D 体素风格中国古典建筑群场景的完整提示词。点击下方「复制提示词」按钮，即可复制全部内容，粘贴到 AI 编程工具中使用。
+        </div>
+
+        <div class="code-wrapper">
+            <div class="code-header">
+                <div class="code-label">
+                    <div class="dots">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <span class="filename">提示词.md</span>
+                </div>
+                <button class="copy-btn" id="copyBtn" onclick="copyCode()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <span id="btnText">复制提示词</span>
+                </button>
+            </div>
+            <div class="code-content" id="codeContent">【任务】
+请创建一个可运行的 3D 体素（Voxel）风格中国古典建筑群场景，用 Three.js 实现，
+浏览器打开即可观看，风格类似 Minecraft 体素块拼接。
+【场景要求】
+1. 建筑群至少 5 座建筑，主次关系明确：
+主殿：体量最大，位于中轴线核心位置
+配殿：对称分布于主殿两侧
+山门：位于场地前端入口
+宝塔或钟鼓楼 1-2 座
+2. 空间布局：
+体素尺寸 150×200 格
+建筑间距合理（体素比例下足以容纳道路与庭院）
+有明确的道路动线连接：山门 → 庭院 → 主殿
+整体呈中轴对称的院落布局
+3. 建筑风格（中式古典）：
+屋顶：飞檐翘角，含歇山顶/庑殿顶/攒尖顶等中式形制
+结构：斗拱、立柱、台阶
+色彩：红墙、琉璃瓦或青瓦、木色构件
+细节：门窗、灯笼、石狮等酌情添加
+4. 环境与光影：
+地面有铺装/草地处理，建筑与地面自然衔接
+有明确光源与阴影，建筑群呈现光影层次与氛围
+可选：晨昏色调
+【技术要求】
+使用 Three.js（React 或纯原生均可），无需后端
+在工作区中创建完整项目（Vite 等构建工具可用），确保可直接构建运行
+画面流畅：体素数量合理，旋转视角时帧率稳定（≥30fps）
+页面打开即进入场景，无需操作即可看到全貌
+【交付要求】
+项目结构完整，说明运行方式（安装与启动命令）
+如已实际运行，请说明运行结果</div>
+        </div>
+
+        <div class="note">
+            <div class="note-header">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>使用备注</span>
+            </div>
+            <div class="note-body">
+                <p>模型使用 <strong>pro</strong>，推理开到最高</p>
+                <p>体素尺寸 150×200 格都是可以调整的，可以自行调整（我第一次生成时偏小，建议适当放大）</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span class="tip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            点击右上角按钮即可复制全部提示词
+        </span>
+    </div>
+    <div class="cover-img"><img src="bottompic.png" alt="关注引导"></div>
+</div>
+
+<div class="toast" id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span>已复制到剪贴板</span>
+</div>
+
+<script>
+// 语法高亮：对【】标题、数字、箭头着色
+function highlight() {
+    const el = document.getElementById('codeContent');
+    let html = el.textContent;
+
+    // 先转义
+    html = html.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // 【任务】【场景要求】等标题
+    html = html.replace(/(【[^】]+】)/g, '<span class="hl-section">$1</span>');
+    // 箭头
+    html = html.replace(/(→)/g, '<span class="hl-arrow">$1</span>');
+    // 数字（如 150、30、5 等）
+    html = html.replace(/(\d+(?:[×\-]\d+)?(?:\.\d+)?)/g, '<span class="hl-num">$1</span>');
+
+    el.innerHTML = html;
+}
+
+function copyCode() {
+    // 复制纯文本（去掉高亮标签）
+    const codeEl = document.getElementById('codeContent');
+    const text = codeEl.innerText;
+    const btn = document.getElementById('copyBtn');
+    const btnText = document.getElementById('btnText');
+    const toast = document.getElementById('toast');
+
+    const onSuccess = () => {
+        btn.classList.add('copied');
+        btnText.textContent = '已复制 ✓';
+        toast.classList.add('show');
+        setTimeout(() => {
+            btn.classList.remove('copied');
+            btnText.textContent = '复制提示词';
+            toast.classList.remove('show');
+        }, 2000);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(fallback);
+    } else {
+        fallback();
+    }
+
+    function fallback() {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); onSuccess(); } catch (e) {}
+        document.body.removeChild(ta);
+    }
+}
+
+highlight();
+</script>
+</body>
+</html>
